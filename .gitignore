@@ -1,0 +1,5 @@
+# Local-only credentials and editor files
+config.local.js
+.DS_Store
+Thumbs.db
+
