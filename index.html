@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1768b5"><meta name="description" content="Gestão de grupos, escalas, frequência e atividades da ICM Aragoiânia">
+  <title>ICM Aragoiânia | Gestão da Igreja</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="auth-screen" class="auth-wrap">
+    <section class="auth-card">
+      <div class="brand"><span class="brand-mark">ICM</span><div><strong>ICM Aragoiânia</strong><small>Gestão da Igreja</small></div></div>
+      <div id="auth-content"></div>
+      <p class="auth-foot">Acesso individual · Dados protegidos por perfil</p>
+    </section>
+  </main>
+  <div id="app-shell" class="shell hidden">
+    <aside class="sidebar">
+      <div class="brand brand-side"><span class="brand-mark">ICM</span><div><strong>ICM Aragoiânia</strong><small>Gestão da Igreja</small></div></div>
+      <div class="nav-label">MENU PRINCIPAL</div>
+      <nav id="nav">
+        <button class="nav-item active" data-view="dashboard"><span>⌂</span>Painel</button>
+        <button class="nav-item" data-view="members"><span>♙</span>Membros</button>
+        <button class="nav-item" data-view="groups"><span>◈</span>Grupos e escalas</button>
+        <button class="nav-item" data-view="attendance"><span>✓</span>Cultos e frequência</button>
+        <button class="nav-item" data-view="incidents"><span>⚑</span>Ocorrências</button>
+        <button class="nav-item" data-view="assistance"><span>♡</span>Assistência</button>
+        <button class="nav-item" data-view="actions"><span>↗</span>Ações e visitas</button>
+        <button class="nav-item admin-only hidden" data-view="users"><span>⚙</span>Usuários e acesso</button>
+      </nav>
+      <div class="sidebar-bottom"><span class="status-dot"></span><span>Ambiente seguro</span><button id="signout" class="link-button">Sair</button></div>
+    </aside>
+    <section class="main-area">
+      <header class="topbar"><div><span class="crumb">ICM Aragoiânia</span><span class="crumb-sep">/</span><strong id="top-title">Painel</strong></div><div class="user-chip"><span id="user-initials" class="avatar">IC</span><span><strong id="user-name">Usuário</strong><small id="user-role">Perfil</small></span></div></header>
+      <main id="view" class="content"></main>
+      <footer class="app-footer">Igreja Cristã Maranata · ICM Aragoiânia</footer>
+    </section>
+  </div>
+  <div id="toast" role="status" class="toast hidden"></div>
+  <script src="config.js"></script><script type="module" src="app.js"></script>
+</body>
+</html>
+
