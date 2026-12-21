@@ -33,7 +33,7 @@ O código não contém a listagem real de membros nem dados de ocorrências. A l
 
 ## Atualização de visitantes e funções
 
-Para uma instalação existente, execute `supabase/migration_visitante_assistido.sql` no SQL Editor do Supabase antes de publicar a versão atualizada. O cadastro passa a permitir associar visitantes a um membro que os acompanha; esse vínculo aparece na lista de membros e respeita as permissões de assistência já configuradas. As funções importadas são armazenadas separadamente e aparecem junto aos grupos.
+Para uma instalação existente, execute `supabase/migration_visitante_assistido.sql` no SQL Editor do Supabase antes de publicar a versão atualizada. O cadastro passa a permitir associar visitantes a um membro que os acompanha; esse vínculo aparece na lista de membros e respeita as permissões de assistência já configuradas. O sexo da pessoa também é armazenado e aparece no relatório. As funções importadas são armazenadas separadamente e aparecem junto aos grupos.
 
 ## Publicação no GitHub Pages
 
