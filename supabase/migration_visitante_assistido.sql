@@ -1,4 +1,6 @@
 alter table public.members
+  add column if not exists sex text check (sex is null or sex in ('F','M'));
+alter table public.members
   add column if not exists assisted_by_member_id uuid references public.members(id) on delete set null;
 
 create table if not exists public.member_functions(
