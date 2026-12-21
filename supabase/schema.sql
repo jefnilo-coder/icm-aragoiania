@@ -25,14 +25,21 @@ create table if not exists public.members(
  id uuid primary key default gen_random_uuid(), full_name text not null,
  status text not null, category text not null,
  assistance_group_id uuid not null references public.assistance_groups(id),
+ assisted_by_member_id uuid references public.members(id) on delete set null,
  created_by uuid not null default auth.uid() references auth.users(id),
  created_at timestamptz not null default now(), updated_at timestamptz not null default now()
 );
+alter table public.members add column if not exists assisted_by_member_id uuid references public.members(id) on delete set null;
 create table if not exists public.member_group_links(
  member_id uuid not null references public.members(id) on delete cascade,
  group_id uuid not null references public.church_groups(id) on delete cascade,
  function_name text not null default '',
  primary key(member_id,group_id,function_name)
+);
+create table if not exists public.member_functions(
+ member_id uuid not null references public.members(id) on delete cascade,
+ function_name text not null,
+ primary key(member_id,function_name)
 );
 create table if not exists public.scales(
  id uuid primary key default gen_random_uuid(), group_id uuid not null references public.church_groups(id),
@@ -107,6 +114,7 @@ alter table public.church_groups enable row level security;
 alter table public.profiles enable row level security;
 alter table public.members enable row level security;
 alter table public.member_group_links enable row level security;
+alter table public.member_functions enable row level security;
 alter table public.scales enable row level security;
 alter table public.attendance enable row level security;
 alter table public.occurrences enable row level security;
@@ -123,6 +131,7 @@ create policy church_groups_admin on public.church_groups for all to authenticat
 create policy profiles_self_or_ministry on public.profiles for select to authenticated using(id=(select auth.uid()) or private.current_role() in ('administrator','pastor','deacon'));
 create policy profiles_admin_update on public.profiles for update to authenticated using(private.current_role()='administrator') with check(private.current_role()='administrator');
 create policy members_read_scope on public.members for select to authenticated using(private.can_view_member(id));
+create policy member_functions_read on public.member_functions for select to authenticated using(private.can_view_member(member_id));
 create policy members_insert_scope on public.members for insert to authenticated with check(created_by=(select auth.uid()) and (private.current_role() in ('administrator','pastor','deacon','group_manager') or (private.current_role()='assistance_manager' and assistance_group_id=private.current_assistance_group())));
 create policy members_update_scope on public.members for update to authenticated using(private.current_role() in ('administrator','pastor','deacon') or (private.current_role()='assistance_manager' and assistance_group_id=private.current_assistance_group())) with check(private.current_role() in ('administrator','pastor','deacon') or (private.current_role()='assistance_manager' and assistance_group_id=private.current_assistance_group()));
 create policy members_delete_admin on public.members for delete to authenticated using(private.current_role()='administrator');
