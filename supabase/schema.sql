@@ -115,6 +115,8 @@ alter table public.profiles enable row level security;
 alter table public.members enable row level security;
 alter table public.member_group_links enable row level security;
 alter table public.member_functions enable row level security;
+revoke all on public.member_functions from anon,authenticated;
+grant select on public.member_functions to authenticated;
 alter table public.scales enable row level security;
 alter table public.attendance enable row level security;
 alter table public.occurrences enable row level security;
