@@ -31,6 +31,10 @@ O código não contém a listagem real de membros nem dados de ocorrências. A l
 6. Copie a **Project URL** e a chave pública **publishable/anon** para `config.js`. Nunca use `service_role` ou uma chave secreta no site.
 7. Cadastre as pessoas e confirme grupos e funções com a liderança antes dos lançamentos operacionais.
 
+## Atualização de visitantes e funções
+
+Para uma instalação existente, execute `supabase/migration_visitante_assistido.sql` no SQL Editor do Supabase antes de publicar a versão atualizada. O cadastro passa a permitir associar visitantes a um membro que os acompanha; esse vínculo aparece na lista de membros e respeita as permissões de assistência já configuradas. As funções importadas são armazenadas separadamente e aparecem junto aos grupos.
+
 ## Publicação no GitHub Pages
 
 1. Crie um repositório GitHub novo para o app, por exemplo `icm-aragoiania`. O repositório deve conter apenas código e configuração pública. O site publicado pode ser acessado por qualquer pessoa, embora os dados exijam login.
