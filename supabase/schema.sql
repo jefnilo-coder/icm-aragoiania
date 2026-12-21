@@ -23,7 +23,7 @@ create table if not exists public.profiles(
 );
 create table if not exists public.members(
  id uuid primary key default gen_random_uuid(), full_name text not null,
- status text not null, category text not null,
+ status text not null, category text not null, sex text check(sex is null or sex in ('F','M')),
  assistance_group_id uuid not null references public.assistance_groups(id),
  assisted_by_member_id uuid references public.members(id) on delete set null,
  created_by uuid not null default auth.uid() references auth.users(id),
