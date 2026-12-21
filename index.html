@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#1768b5"><meta name="description" content="Gestão de grupos, escalas, frequência e atividades da ICM Aragoiânia">
-  <title>ICM Aragoiânia | Gestão da Igreja</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css">
+  <title>ICM Aragoiânia | Gestão da Igreja</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=20261220-3">
 </head>
 <body>
   <main id="auth-screen" class="auth-wrap">
@@ -30,13 +30,14 @@
       <div class="sidebar-bottom"><span class="status-dot"></span><span>Ambiente seguro</span><button id="signout" class="link-button">Sair</button></div>
     </aside>
     <section class="main-area">
-      <header class="topbar"><div><span class="crumb">ICM Aragoiânia</span><span class="crumb-sep">/</span><strong id="top-title">Painel</strong></div><div class="user-chip"><span id="user-initials" class="avatar">IC</span><span><strong id="user-name">Usuário</strong><small id="user-role">Perfil</small></span></div></header>
+      <header class="topbar"><div class="topbar-title"><button id="mobile-menu" class="mobile-menu" type="button" aria-label="Abrir menu" aria-expanded="false">☰</button><span class="crumb">ICM Aragoiânia</span><span class="crumb-sep">/</span><strong id="top-title">Painel</strong></div><div class="user-chip"><span id="user-initials" class="avatar">IC</span><span><strong id="user-name">Usuário</strong><small id="user-role">Perfil</small></span></div></header>
       <main id="view" class="content"></main>
       <footer class="app-footer">Igreja Cristã Maranata · ICM Aragoiânia</footer>
     </section>
   </div>
+  <button id="sidebar-backdrop" class="sidebar-backdrop" type="button" aria-label="Fechar menu"></button>
   <div id="toast" role="status" class="toast hidden"></div>
-  <script src="config.js?v=20261220-2"></script><script type="module" src="app.js?v=20261220-2"></script>
+  <script src="config.js?v=20261220-3"></script><script type="module" src="app.js?v=20261220-3"></script>
 </body>
 </html>
 
