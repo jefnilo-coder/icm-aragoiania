@@ -13,3 +13,6 @@ drop policy if exists member_functions_read on public.member_functions;
 create policy member_functions_read on public.member_functions
   for select to authenticated using (private.can_view_member(member_id));
 
+revoke all on public.member_functions from anon,authenticated;
+grant select on public.member_functions to authenticated;
+
